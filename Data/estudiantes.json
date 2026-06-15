@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 1,
+    "Nombre": "victor",
+    "Edad": 30,
+    "Promedio": 10
+  },
+  {
+    "Id": 2,
+    "Nombre": "luis",
+    "Edad": 25,
+    "Promedio": 9
+  },
+  {
+    "Id": 3,
+    "Nombre": "pedro",
+    "Edad": 14,
+    "Promedio": 7
+  },
+  {
+    "Id": 4,
+    "Nombre": "ana",
+    "Edad": 19,
+    "Promedio": 2
+  },
+  {
+    "Id": 5,
+    "Nombre": "carlos",
+    "Edad": 17,
+    "Promedio": 9
+  }
+]

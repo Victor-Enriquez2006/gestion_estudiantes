@@ -1,0 +1,272 @@
+@page
+@model GestionEstudiantes.Pages.Estudiantes.IndexModel
+
+@{
+    ViewData["Title"] = "Gestión de Estudiantes";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Gestión de Estudiantes</h2>
+
+    @if (!string.IsNullOrEmpty(Model.MensajeExito))
+    {
+        <div class="alert alert-success">
+            @Model.MensajeExito
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.MensajeError))
+    {
+        <div class="alert alert-danger">
+            @Model.MensajeError
+        </div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Registrar Estudiante</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label asp-for="NuevoEstudiante.Nombre" class="form-label">
+                        Nombre
+                    </label>
+                    <input asp-for="NuevoEstudiante.Nombre"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NuevoEstudiante.Edad" class="form-label">
+                        Edad
+                    </label>
+                    <input asp-for="NuevoEstudiante.Edad"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NuevoEstudiante.Promedio" class="form-label">
+                        Promedio
+                    </label>
+                    <input asp-for="NuevoEstudiante.Promedio"
+                           class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Agregar Estudiante
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+    <div class="card mb-4">
+    <div class="card-header bg-secondary text-white">
+        <h5>Búsqueda Avanzada</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form method="post">
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <label>Nombre</label>
+
+                    <input asp-for="NombreBusqueda"
+                           class="form-control"
+                           placeholder="Buscar por nombre" />
+                </div>
+
+                <div class="col-md-2">
+                    <label>Edad Mínima</label>
+
+                    <input asp-for="EdadMin"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-2">
+                    <label>Edad Máxima</label>
+
+                    <input asp-for="EdadMax"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-2">
+                    <label>Promedio Mínimo</label>
+
+                    <input asp-for="PromedioMin"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+
+                    <button type="submit"
+                            asp-page-handler="Buscar"
+                            class="btn btn-success me-2">
+                        Buscar
+                    </button>
+
+                    <button type="submit"
+                            asp-page-handler="Limpiar"
+                            class="btn btn-secondary">
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Lista de Estudiantes</h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Edad</th>
+                        <th>Promedio</th>
+                        <th>Categoría</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Estudiantes.Any())
+                    {
+                        @foreach (var estudiante in Model.Estudiantes)
+                        {
+                            <tr>
+                                <td>@estudiante.Id</td>
+                                <td>@estudiante.Nombre</td>
+                                <td>@estudiante.Edad</td>
+                                <td>@estudiante.PromedioFormateado()</td>
+                                <td>@estudiante.ObtenerCategoria()</td>
+
+                                <td>
+                                    @if (estudiante.EstaAprobado())
+                                    {
+                                        <span class="badge bg-success">
+                                            Aprobado
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Reprobado
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+
+    <a asp-page="Editar"
+       asp-route-id="@estudiante.Id"
+       class="btn btn-warning btn-sm">
+        Editar
+    </a>
+
+    <form method="post"
+          asp-page-handler="Delete"
+          style="display:inline;">
+
+        <input type="hidden"
+               name="id"
+               value="@estudiante.Id" />
+
+        <button type="submit"
+                class="btn btn-danger btn-sm">
+            Eliminar
+        </button>
+
+    </form>
+
+</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No existen estudiantes registrados
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    @if (Model.Estadisticas != null)
+    {
+        <div class="card">
+            <div class="card-header">
+                <h5>Estadísticas</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Total Estudiantes:</strong>
+                    @Model.Estadisticas.TotalEstudiantes
+                </p>
+
+                <p>
+                    <strong>Promedio General:</strong>
+                    @Model.Estadisticas.PromedioGeneral.ToString("F2")
+                </p>
+
+                <p>
+                    <strong>Aprobados:</strong>
+                    @Model.Estadisticas.Aprobados
+                </p>
+
+                <p>
+                    <strong>Reprobados:</strong>
+                    @Model.Estadisticas.Reprobados
+                </p>
+
+                @if (Model.Estadisticas.MejorEstudiante != null)
+                {
+                    <p>
+                        <strong>Mejor Estudiante:</strong>
+                        @Model.Estadisticas.MejorEstudiante.Nombre
+                        (@Model.Estadisticas.MejorEstudiante.PromedioFormateado())
+                    </p>
+                }
+
+                @if (Model.Estadisticas.PeorEstudiante != null)
+                {
+                    <p>
+                        <strong>Peor Estudiante:</strong>
+                        @Model.Estadisticas.PeorEstudiante.Nombre
+                        (@Model.Estadisticas.PeorEstudiante.PromedioFormateado())
+                    </p>
+                }
+
+            </div>
+        </div>
+    }
+
+</div>

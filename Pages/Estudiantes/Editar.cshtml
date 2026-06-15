@@ -1,0 +1,46 @@
+@page "{id:int}"
+@model GestionEstudiantes.Pages.Estudiantes.EditarModel
+
+@{
+    ViewData["Title"] = "Editar Estudiante";
+}
+
+<div class="container mt-4">
+
+    <h2>Editar Estudiante</h2>
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Estudiante.Id" />
+
+        <div class="mb-3">
+            <label asp-for="Estudiante.Nombre"></label>
+            <input asp-for="Estudiante.Nombre"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Estudiante.Edad"></label>
+            <input asp-for="Estudiante.Edad"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Estudiante.Promedio"></label>
+            <input asp-for="Estudiante.Promedio"
+                   class="form-control" />
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">
+            Guardar Cambios
+        </button>
+
+        <a asp-page="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
